@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DonutSMP Free Clients</title>
+<meta name="description" content="A curated directory of free Minecraft clients for DonutSMP, with version, features and safety notes for each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --panel:#0C0C0C; --ink:#EDEDED; --mute:#8E8E8E; --rule:#262626; --accent:#E2A24B;
+  --px:"Press Start 2P",monospace; --body:"VT323",monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.4rem/1.35 var(--body);color:var(--ink);background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{border-bottom:2px solid var(--rule)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font:.8rem var(--px);text-decoration:none;display:flex;align-items:center;gap:12px}
+.logo i{width:16px;height:16px;background:var(--accent);box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.25)}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.hero{padding:80px 0 48px}
+h1{font:clamp(1.5rem,4.6vw,2.9rem)/1.3 var(--px);max-width:20ch;letter-spacing:-.02em}
+.lead{max-width:52ch;margin:28px 0 34px;color:var(--mute);font-size:1.6rem}
+.btn{display:inline-block;background:var(--ink);color:#000;padding:14px 24px;text-decoration:none;font:.7rem var(--px);box-shadow:4px 4px 0 var(--accent)}
+.btn:hover{background:var(--accent);box-shadow:4px 4px 0 var(--ink)}
+.map{margin-top:56px;overflow-x:auto}
+.map svg{min-width:720px;width:100%;height:auto;display:block}
+.route{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s .2s steps(40,end) forwards}
+.stop{opacity:0;animation:pop .1s steps(1,end) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.route{animation:none;stroke-dashoffset:0}.stop{animation:none;opacity:1}}
+section{padding:84px 0;border-top:2px solid var(--rule)}
+h2{font:clamp(1rem,2.6vw,1.5rem)/1.4 var(--px);margin-bottom:18px}
+.intro{max-width:56ch;color:var(--mute);margin-bottom:48px;font-size:1.5rem}
+.stops{list-style:none;padding:0 0 0 44px;position:relative;max-width:760px}
+.stops::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:6px;background:var(--ink)}
+.stops li{position:relative;padding-bottom:38px}
+.stops li:last-child{padding-bottom:0}
+.stops li::before{content:"";position:absolute;left:-44px;top:4px;width:22px;height:22px;background:var(--bg);border:6px solid var(--ink);margin-left:-5px}
+.stops h3{font:.8rem/1.5 var(--px);margin-bottom:8px;color:var(--accent)}
+.stops p{color:var(--mute);max-width:54ch}
+.list{border:2px solid var(--rule)}
+.row{display:grid;grid-template-columns:1.2fr 1.6fr .6fr .6fr;gap:16px;padding:18px 22px;border-bottom:2px solid var(--rule);align-items:center;background:var(--panel)}
+.row:last-child{border-bottom:0}
+.row.head{background:var(--bg);color:var(--mute);font:.6rem var(--px);padding:14px 22px}
+.row b{font:.7rem/1.5 var(--px);font-weight:400}
+.row p{color:var(--mute)}
+.row a{color:var(--accent);text-underline-offset:4px}
+.hash{display:block;margin-top:6px;font-size:1.1rem;color:#6a6a6a;word-break:break-all}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px}
+.cols h3{font:.75rem/1.5 var(--px);margin-bottom:10px}
+.cols p{color:var(--mute)}
+.note{margin-top:28px;color:var(--mute);font-size:1.25rem}
+.mail{font:clamp(.8rem,2.4vw,1.2rem) var(--px);color:var(--accent);text-underline-offset:8px}
+footer{padding:32px 0;border-top:2px solid var(--rule);color:var(--mute);font-size:1.2rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:700px){
+  nav{gap:14px;font-size:1.2rem}
+  .row{grid-template-columns:1fr;gap:6px}
+  .row.head{display:none}
+  .hero{padding-top:48px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><i></i>DonutSMP Free Clients</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#clients">Clients</a>
+      <a href="#safety">Safety</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <h1>Free clients for DonutSMP, checked before you download.</h1>
+  <p class="lead">We keep a short, maintained list of free Minecraft clients. Each entry shows its supported version, what it does and where the official download is.</p>
+  <a class="btn" href="#clients">Browse clients</a>
+
+  <div class="map" role="img" aria-label="Diagram of four steps: choose a client, download from the official source, verify the file, then play.">
+    <svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg" font-family="VT323, monospace" shape-rendering="crispEdges">
+      <path class="route" d="M40 140 H240 V80 H460 V140 H700 V50 H920" fill="none" stroke="#EDEDED" stroke-width="8"/>
+      <g stroke="#EDEDED" stroke-width="6" fill="#000">
+        <rect class="stop" style="animation-delay:.3s" x="28" y="128" width="24" height="24"/>
+        <rect class="stop" style="animation-delay:.8s" x="448" y="128" width="24" height="24"/>
+        <rect class="stop" style="animation-delay:1.3s" x="688" y="128" width="24" height="24"/>
+        <rect class="stop" style="animation-delay:1.9s" x="908" y="38" width="24" height="24" fill="#E2A24B"/>
+      </g>
+      <g fill="#EDEDED" font-size="24">
+        <text class="stop" style="animation-delay:.3s" x="40" y="182" text-anchor="start">Choose</text>
+        <text class="stop" style="animation-delay:.8s" x="460" y="182" text-anchor="middle">Download</text>
+        <text class="stop" style="animation-delay:1.3s" x="700" y="182" text-anchor="middle">Verify</text>
+        <text class="stop" style="animation-delay:1.9s" x="920" y="28" text-anchor="end">Play</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>What we do</h2>
+    <p class="intro">Finding a client shouldn't mean opening ten tabs and guessing which file is safe.</p>
+    <ol class="stops">
+      <li>
+        <h3>We collect</h3>
+        <p>Every free client that works with the DonutSMP version, in one place.</p>
+      </li>
+      <li>
+        <h3>We check</h3>
+        <p>We open each project's page, confirm the official download and note the version it supports.</p>
+      </li>
+      <li>
+        <h3>We update</h3>
+        <p>When a client breaks or goes offline, we mark it or remove it from the list.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="clients">
+  <div class="wrap">
+    <h2>Clients</h2>
+    <p class="intro">Placeholder entries. Replace them with real clients and their official links.</p>
+    <div class="list" role="table" aria-label="Client list">
+      <div class="row head" role="row"><span>Name</span><span>Features</span><span>Version</span><span>Link</span></div>
+      <div class="row" role="row"><b>YourClient</b><p>Short description of what your client does and which modules it includes.<small class="hash">SHA-256: paste your file's checksum here</small></p><span>1.21.x</span><a href="https://github.com/YOUR-USER/YOUR-REPO/releases/latest">Download</a></div>
+      <div class="row" role="row"><b>Client Two</b><p>Lightweight, runs on low-end computers.</p><span>1.21.x</span><a href="#">Official site</a></div>
+      <div class="row" role="row"><b>Client Three</b><p>Open source, built with Fabric.</p><span>1.20.x</span><a href="#">Official site</a></div>
+    </div>
+    <p class="note">Last checked: add a date here whenever you review the list.</p>
+  </div>
+</section>
+
+<section id="safety">
+  <div class="wrap">
+    <h2>Stay safe</h2>
+    <p class="intro">Free software is a common way to spread malware. These rules apply to every download.</p>
+    <div class="cols">
+      <div><h3>Official sources only</h3><p>Download from the project's own site or repository, never from a reupload.</p></div>
+      <div><h3>Scan every file</h3><p>Check it with your antivirus or VirusTotal before you open it.</p></div>
+      <div><h3>Read the server rules</h3><p>Some clients or features may not be allowed on the server. You are responsible for what you use.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Suggest or report a client</h2>
+    <p class="intro">Found a broken link or a client that should be on the list? Tell us.</p>
+    <a class="mail" href="mailto:contact@example.com">contact@example.com</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 DonutSMP Free Clients</span>
+    <span>Not affiliated with DonutSMP, Mojang or Microsoft.</span>
+  </div>
+</footer>
+</body>
+</html>
